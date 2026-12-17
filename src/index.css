@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #09090B;
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-subtle: rgba(255, 255, 255, 0.07);
+  --bg-viewport: #09090B;
+
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+
+  --status-ok: #34D399;
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-warn: #FBBF24;
+  --status-warn-bg: rgba(245, 158, 11, 0.12);
+  --status-err: #F87171;
+  --status-err-bg: rgba(239, 68, 68, 0.12);
+
+  --emotion-color: #60A5FA;
+  --emotion-color-soft: rgba(96, 165, 250, 0.11);
+  --emotion-glow: rgba(96, 165, 250, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #3B82F6 0%, #60A5FA 100%);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-emotion="happy"] {
+  --emotion-color: #34D399;
+  --emotion-color-soft: rgba(52, 211, 153, 0.11);
+  --emotion-glow: rgba(16, 185, 129, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+}
+
+[data-emotion="neutral"] {
+  --emotion-color: #60A5FA;
+  --emotion-color-soft: rgba(96, 165, 250, 0.11);
+  --emotion-glow: rgba(59, 130, 246, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #3B82F6 0%, #60A5FA 100%);
+}
+
+[data-emotion="surprised"] {
+  --emotion-color: #FBBF24;
+  --emotion-color-soft: rgba(251, 191, 36, 0.11);
+  --emotion-glow: rgba(245, 158, 11, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #D97706 0%, #FBBF24 100%);
+}
+
+[data-emotion="sad"] {
+  --emotion-color: #818CF8;
+  --emotion-color-soft: rgba(129, 140, 248, 0.11);
+  --emotion-glow: rgba(99, 102, 241, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #6366F1 0%, #818CF8 100%);
+}
+
+[data-emotion="angry"] {
+  --emotion-color: #F87171;
+  --emotion-color-soft: rgba(248, 113, 113, 0.11);
+  --emotion-glow: rgba(239, 68, 68, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #DC2626 0%, #F87171 100%);
+}
+
+[data-emotion="disgusted"] {
+  --emotion-color: #A3E635;
+  --emotion-color-soft: rgba(163, 230, 53, 0.1);
+  --emotion-glow: rgba(132, 204, 22, 0.13);
+  --emotion-gradient: linear-gradient(90deg, #65A30D 0%, #A3E635 100%);
+}
+
+[data-emotion="fearful"] {
+  --emotion-color: #A78BFA;
+  --emotion-color-soft: rgba(167, 139, 250, 0.11);
+  --emotion-glow: rgba(139, 92, 246, 0.14);
+  --emotion-gradient: linear-gradient(90deg, #7C3AED 0%, #A78BFA 100%);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ai-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .glass-card {
+    background-color: var(--bg-surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+  }
+}
