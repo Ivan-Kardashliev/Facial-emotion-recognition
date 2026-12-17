@@ -1,0 +1,12 @@
+# Зависимости и сборка
+node_modules
+dist
+dist-ssr
+.vite
+
+# Локални и системни файлове
+*.local
+.env
+.env.*
+.DS_Store
+Thumbs.db
