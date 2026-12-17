@@ -1,0 +1,28 @@
+@layer components {
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-banner-error {
+    background-color: var(--status-err-bg);
+    border-bottom: 1px solid rgba(248, 113, 113, 0.35);
+    color: var(--status-err);
+  }
+
+  .app-workspace {
+    width: 100%;
+    max-width: 1360px;
+    margin: auto auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .app-workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+}
