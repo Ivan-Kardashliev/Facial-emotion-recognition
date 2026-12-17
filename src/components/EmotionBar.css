@@ -1,0 +1,36 @@
+@layer components {
+  .emotion-bar {
+    display: grid;
+    grid-template-columns: 108px 1fr 56px;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+  }
+
+  .emotion-bar--dominant {
+    background-color: var(--emotion-color-soft);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 18px -6px var(--emotion-glow);
+  }
+
+  .emotion-bar__track {
+    height: 8px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .emotion-bar__fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(161, 161, 170, 0.45) 0%, rgba(212, 212, 216, 0.7) 100%);
+  }
+
+  .emotion-bar--dominant .emotion-bar__fill {
+    background: var(--emotion-gradient);
+    box-shadow: 0 0 12px var(--emotion-glow);
+  }
+}
