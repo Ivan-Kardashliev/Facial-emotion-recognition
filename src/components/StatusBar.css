@@ -1,0 +1,25 @@
+@layer components {
+  .status-badge--ok {
+    border-color: rgba(52, 211, 153, 0.35);
+    background-color: var(--status-ok-bg);
+    color: var(--status-ok);
+  }
+
+  .status-badge--warn {
+    border-color: rgba(251, 191, 36, 0.35);
+    background-color: var(--status-warn-bg);
+    color: var(--status-warn);
+  }
+
+  .status-badge--err {
+    border-color: rgba(248, 113, 113, 0.4);
+    background-color: var(--status-err-bg);
+    color: var(--status-err);
+  }
+
+  .status-badge--accent {
+    border-color: var(--emotion-color-soft);
+    background-color: var(--emotion-color-soft);
+    color: var(--emotion-color);
+  }
+}
